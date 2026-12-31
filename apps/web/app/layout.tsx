@@ -24,7 +24,7 @@ const notoSerifDevanagari = Noto_Serif_Devanagari({
 
 const athiti = Athiti({
   subsets: ["latin"],
-  weight: ["600"],
+  weight: ["600", "700"],
   variable: "--font-athiti",
   display: "swap",
 });

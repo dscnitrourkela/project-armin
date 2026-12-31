@@ -99,16 +99,31 @@
 
 .tierTitle {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-athiti), var(--font-sans), sans-serif;
   font-weight: 700;
-  font-size: clamp(2rem, 4.2vw, 3.6rem);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  color: #f8e6bd;
+  font-size: clamp(2.1rem, 4.4vw, 3.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: #ffeebb;
   text-align: center;
   text-shadow: 0 3px 16px rgba(24, 2, 4, 0.58);
   white-space: nowrap;
   transition: text-shadow 0.25s ease, scale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.archedTitleHeading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.archedTitleSvg {
+  display: block;
+  width: clamp(17rem, 42vw, 34rem);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 4px 12px rgba(18, 2, 4, 0.85));
 }
 
 :global(html:not([data-navbar-visible="true"])) .tierTitle:hover {

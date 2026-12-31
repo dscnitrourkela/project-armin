@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Baloo_2, Instrument_Sans, Yatra_One } from "next/font/google";
-import { EventsExperience } from "./events-experience";
-import { defaultDay, isDayId } from "./events-data";
+import { EventsExperience } from "../../components/events/events-experience";
+import { defaultDay, isDayId } from "../../components/events/events-data";
 
 const baloo = Baloo_2({
   subsets: ["latin"],

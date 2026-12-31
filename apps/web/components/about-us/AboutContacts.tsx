@@ -1,4 +1,13 @@
 import Image from "next/image";
+import { materials, type WindBody } from "../wind";
+import { WindField } from "../wind-field";
+
+const contactsWindBodies: Record<string, WindBody> = {
+  "contacts-mandala": { motion: "spin", pivot: [50, 50], sway: 10, period: 4, damping: 1, flutter: 0 },
+  "contacts-lotus": { ...materials.sign, sway: 1.4, period: 3.4, pivot: [50, 50] },
+  "aditya-tarafdar": { ...materials.sign, sway: 1.1, period: 3.2, pivot: [50, 0], calmInUse: true },
+  "ayushman-pradhan": { ...materials.sign, sway: 1.1, period: 3.5, pivot: [50, 0], calmInUse: true },
+};
 
 export type ContactPerson = {
   id: string;
@@ -98,6 +107,7 @@ export function AboutContacts() {
         sizes="(max-width: 820px) 90vw, 46rem"
         draggable={false}
         aria-hidden="true"
+        data-wind="contacts-mandala"
         className="pointer-events-none absolute top-1/2 left-1/2 h-auto w-[min(90vw,46rem)] -translate-x-1/2 -translate-y-1/2 object-contain opacity-18 mix-blend-multiply"
       />
 
@@ -110,6 +120,7 @@ export function AboutContacts() {
           sizes="(max-width: 420px) 62vw, 16rem"
           draggable={false}
           aria-hidden="true"
+          data-wind="contacts-lotus"
           className="mb-6 h-auto w-[min(16rem,62%)] object-contain opacity-90"
         />
 
@@ -133,6 +144,7 @@ export function AboutContacts() {
             return (
               <article
                 key={person.id}
+                data-wind={person.id}
                 className="group relative flex flex-col items-center rounded-[1.5rem] border-[2.5px] border-[#E8B23A] bg-gradient-to-b from-[#FFF9EC] to-[#F6E6C6] px-6 py-8 text-center shadow-[0_8px_0_rgba(107,21,34,0.16),0_18px_36px_rgba(35,24,21,0.14)] transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:border-[#6B1522] hover:shadow-[0_12px_0_rgba(107,21,34,0.2),0_24px_44px_rgba(107,21,34,0.22)] active:translate-y-0 active:scale-[0.985] active:duration-100 motion-reduce:transition-none motion-reduce:hover:transform-none"
               >
                 {/* Ornate inner hairline frame */}
@@ -182,6 +194,8 @@ export function AboutContacts() {
           })}
         </div>
       </div>
+
+      <WindField bodies={contactsWindBodies} />
     </section>
   );
 }

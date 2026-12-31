@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import FaqsClient from "./faqs-client";
+import FaqsClient from "../../components/faqs/faqs-client";
 
 export const metadata: Metadata = {
   title: "FAQs | NITRUTSAV 2027",

@@ -1,0 +1,721 @@
+.page {
+  --cream: #fff0cd;
+  --wine: #41191c;
+  --crimson: #850b18;
+  --gold: #ffc44a;
+  --focus: #850b18;
+  --navbar-clearance: 3rem;
+  --gutter: clamp(16px, 4vw, 64px);
+  --content-max: 1680px;
+  --radius: 14px;
+  --radius-pill: 999px;
+  --tap-size: 44px;
+
+  color: var(--wine);
+  font-family: var(--merch-body), system-ui, sans-serif;
+  background: #f5e6c4;
+}
+
+@media (min-width: 40rem) {
+  .page {
+    --navbar-clearance: 4.5rem;
+  }
+}
+
+.scrollRegion {
+  --accent: #850b18;
+  --on-accent: #fff5e0;
+  height: calc(100svh + var(--steps) * 96vh);
+  color: #4a0d10;
+  background:
+    linear-gradient(180deg, rgba(245, 230, 196, 0.88) 0%, rgba(240, 199, 126, 0.72) 100%),
+    url("/assets/about/parchment-bg.jpg") center / cover no-repeat;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  overflow: clip;
+  height: 100svh;
+  padding-top: var(--navbar-clearance);
+}
+
+.stageInner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100% - 2 * var(--gutter), var(--content-max));
+  height: 100%;
+  margin: auto;
+  padding: clamp(8px, 2.4svh, 24px) 0 clamp(8px, 2svh, 20px);
+}
+
+.heading {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px 24px;
+  flex: none;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: #9c2a33;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+}
+
+.eyebrow [lang="hi"] {
+  font-family: var(--merch-hindi), serif;
+  font-weight: 400;
+}
+
+.eyebrow > span + span {
+  padding: 0 8px;
+}
+
+.stageTitle {
+  margin: 0;
+  font-family: var(--merch-display), sans-serif;
+  font-size: clamp(36px, min(5.6vw, 9svh), 78px);
+  font-weight: 800;
+  line-height: 0.95;
+  color: #4a0d10;
+}
+
+.subtitle {
+  margin: 0;
+  max-width: 24rem;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #5b2a26;
+  text-align: right;
+}
+
+.itemStrip {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.itemChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: var(--radius-pill);
+  font-size: max(12px, 13px);
+  line-height: 1.2;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.itemChip[aria-current="true"] {
+  border-color: var(--accent);
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+.itemChip:hover {
+  transform: translateY(-1.5px) scale(1.03);
+}
+
+.itemChip:active {
+  transform: scale(0.94);
+}
+
+.chipPrice {
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.chipName {
+  font-family: var(--merch-display), sans-serif;
+  font-weight: 800;
+}
+
+/* Spiral container matching Day 2 Events stage verbatim */
+.gallery {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  margin: 8px 0;
+  overflow: clip;
+  container-type: size;
+  animation: stage-in 450ms ease-out;
+}
+
+@keyframes stage-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.spiral {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.spiral path {
+  fill: none;
+  stroke: #850b18;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  opacity: 0.45;
+  vector-effect: non-scaling-stroke;
+}
+
+.spiral path:first-child {
+  stroke-width: 1px;
+  opacity: 0.3;
+}
+
+/* Card sizing identical to Day 2 spiral stage */
+.merchCard {
+  --poster-width: min(21cqw, 39cqh);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  width: var(--poster-width);
+  aspect-ratio: 230 / 336;
+  padding: calc(var(--poster-width) * 0.068);
+  overflow: hidden;
+  border: 1.5px solid currentColor;
+  border-radius: var(--radius);
+  color: var(--cream);
+  background: var(--card-color);
+  box-shadow: 0 12px 28px #24100e36;
+  text-align: left;
+  will-change: transform, opacity;
+  transition:
+    scale 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 220ms ease,
+    filter 220ms ease;
+}
+
+.merchCard::after {
+  position: absolute;
+  inset: 5px;
+  border: 1px solid currentColor;
+  border-radius: calc(var(--radius) - 4px);
+  opacity: 0.4;
+  content: "";
+  pointer-events: none;
+}
+
+.merchCard[data-ink="dark"] {
+  color: #38181c;
+}
+
+:global(html:not([data-navbar-visible="true"])) .merchCard:hover {
+  scale: 1.05;
+  box-shadow: 0 18px 36px #24100e4d, 0 0 22px rgba(255, 196, 74, 0.35);
+  filter: brightness(1.03);
+}
+
+:global(html:not([data-navbar-visible="true"])) .merchCard:active {
+  scale: 0.95;
+  transition-duration: 80ms;
+}
+
+@container (max-aspect-ratio: 115/100) {
+  .merchCard {
+    --poster-width: min(44cqw, 32cqh);
+  }
+}
+
+.cardMeta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.cardCategory {
+  font-size: max(9px, calc(var(--poster-width) * 0.044));
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardBadge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 50%, transparent);
+  font-size: max(9px, calc(var(--poster-width) * 0.04));
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cardArt {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 0;
+  padding: 4% 0;
+}
+
+.cardArtSvg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.22));
+  transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:global(html:not([data-navbar-visible="true"])) .merchCard:hover .cardArtSvg {
+  transform: scale(1.06) rotate(-1.5deg);
+}
+
+.cardSwatches {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 5px;
+  margin-bottom: 4px;
+}
+
+.miniSwatch {
+  width: max(8px, calc(var(--poster-width) * 0.048));
+  height: max(8px, calc(var(--poster-width) * 0.048));
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.cardFooter {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.cardName {
+  font-family: var(--merch-display), sans-serif;
+  font-size: max(15px, calc(var(--poster-width) * 0.12));
+  font-weight: 800;
+  line-height: 0.96;
+}
+
+.cardPrice {
+  font-size: max(11px, calc(var(--poster-width) * 0.072));
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.controls {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: none;
+}
+
+.arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.arrows button {
+  display: grid;
+  place-items: center;
+  width: var(--tap-size);
+  height: var(--tap-size);
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: var(--radius-pill);
+  font-size: 20px;
+  line-height: 1;
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 180ms ease;
+}
+
+.arrows button:not(:disabled):hover {
+  transform: scale(1.08);
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.arrows button:not(:disabled):active {
+  transform: scale(0.92);
+}
+
+.arrows button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.progress {
+  flex: 1;
+  height: 3px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transform-origin: left;
+}
+
+/* ---- Interactive Buy / Options Dialog ---- */
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(16px, 4vw, 32px);
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  overflow: auto;
+}
+
+.dialog:not([open]) {
+  display: none;
+}
+
+.dialog::backdrop {
+  background: radial-gradient(circle at 50% 45%, rgba(92, 18, 28, 0.72), rgba(28, 8, 12, 0.88));
+  backdrop-filter: blur(3px);
+}
+
+.dialogCard {
+  position: relative;
+  width: min(100%, 740px);
+  max-height: calc(100dvh - 2 * clamp(16px, 4vw, 32px));
+  overflow: auto;
+  border: 2px solid #e8b23a;
+  border-radius: 22px;
+  color: #231815;
+  background:
+    linear-gradient(180deg, rgba(255, 246, 226, 0.98) 0%, rgba(245, 230, 196, 0.98) 100%),
+    url("/assets/about/parchment-bg.jpg") center / cover no-repeat;
+  box-shadow:
+    0 10px 0 #6b1522,
+    0 24px 64px rgba(18, 4, 8, 0.55);
+  outline: 1px solid rgba(200, 141, 43, 0.65);
+  outline-offset: -8px;
+  animation: dialog-rise 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes dialog-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+}
+
+.dialogClose {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid #e8b23a;
+  border-radius: 999px;
+  background: #6b1522;
+  color: #fff5e0;
+  font-size: 24px;
+  line-height: 1;
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 180ms ease;
+}
+
+.dialogClose:hover {
+  background: #4a0d10;
+  transform: scale(1.1) rotate(90deg);
+}
+
+.dialogClose:active {
+  transform: scale(0.9) rotate(90deg);
+}
+
+.dialogGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 22px;
+  padding: clamp(22px, 4vw, 32px);
+}
+
+@media (max-width: 640px) {
+  .dialogGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .subtitle {
+    text-align: left;
+  }
+}
+
+.previewBox {
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  border: 1.5px solid #c88d2b;
+  border-radius: 16px;
+  background: var(--preview-bg, #ffbd35);
+  box-shadow: inset 0 0 0 3px rgba(255, 245, 224, 0.35);
+  aspect-ratio: 1;
+}
+
+.previewSvg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.25));
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dialogBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-right: 40px;
+}
+
+.pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid #e8b23a;
+  background: #6b1522;
+  color: #fff5e0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pillMuted {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid #c88d2b;
+  background: rgba(255, 250, 236, 0.9);
+  color: #6b1522;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dialogTitle {
+  margin: 0;
+  font-family: var(--merch-display), sans-serif;
+  font-size: clamp(28px, 5vw, 40px);
+  font-weight: 800;
+  line-height: 0.98;
+  color: #6b1522;
+}
+
+.dialogPrice {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #231815;
+}
+
+.dialogDesc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #3a2821;
+}
+
+.optionGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.optionLabel {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #850b18;
+}
+
+.swatchRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.swatchBtn {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 2px solid rgba(35, 24, 21, 0.25);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 180ms ease;
+}
+
+.swatchBtn:hover {
+  transform: scale(1.14);
+}
+
+.swatchBtn[aria-pressed="true"] {
+  border: 2.5px solid #231815;
+  outline: 2px solid #e8b23a;
+  outline-offset: 2px;
+}
+
+.sizeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sizeBtn {
+  min-width: 42px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1.5px solid #c88d2b;
+  border-radius: 10px;
+  background: rgba(255, 250, 236, 0.9);
+  color: #4a0d10;
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 160ms ease;
+}
+
+.sizeBtn:hover {
+  transform: translateY(-1px);
+  border-color: #850b18;
+}
+
+.sizeBtn[aria-pressed="true"] {
+  border-color: #850b18;
+  background: #6b1522;
+  color: #fff5e0;
+}
+
+.buyRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.qtyControl {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid #c88d2b;
+  border-radius: 999px;
+  background: rgba(255, 250, 236, 0.92);
+  overflow: hidden;
+}
+
+.qtyControl button {
+  width: 34px;
+  height: 40px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #6b1522;
+}
+
+.qtyControl span {
+  min-width: 24px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.buyCta {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 2px solid #e8b23a;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #9e1624 0%, #6b1522 55%, #4a0d10 100%);
+  color: #fff5e0;
+  font-family: var(--merch-display), sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  box-shadow: 0 4px 0 #3a090c;
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 200ms ease;
+}
+
+.buyCta:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 0 #3a090c;
+}
+
+.buyCta:active {
+  transform: translateY(1px) scale(0.95);
+  box-shadow: 0 2px 0 #3a090c;
+}
+
+.metaNote {
+  margin: 0;
+  font-size: 12px;
+  color: #6e453b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery,
+  .dialogCard {
+    animation: none;
+  }
+
+  .merchCard,
+  .cardArtSvg,
+  .buyCta,
+  .dialogClose,
+  .swatchBtn,
+  .sizeBtn,
+  .itemChip {
+    transition: none;
+  }
+}

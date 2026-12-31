@@ -153,7 +153,13 @@ const windBodies: Record<string, WindBody> = {
   // One great cloth behind everything: barely there, or the scene feels seasick.
   background: { motion: "lean", pivot: [50, 100], sway: 0.2, period: 6, damping: 0.5, flutter: 0 },
   nav: { motion: "swing", pivot: [50, 0], sway: 0.6, period: 3.4, damping: 0.2, flutter: 0.2, calmInUse: true },
-  title: { motion: "swing", pivot: [50, 0], sway: 1.1, period: 4, damping: 0.2, flutter: 0.2 },
+  cta: { motion: "swing", pivot: [50, 0], sway: 1.4, period: 3.1, damping: 0.2, flutter: 0.25, calmInUse: true },
+  // Logo parts only: swinging jhumka bells, center bottom lotus, and fluttering side wing splashes.
+  "title-wing-left": { motion: "swing", pivot: [90, 52.78], sway: 5.5, period: 2.3, damping: 0.16, flutter: 0.7, billow: 6 },
+  "title-wing-right": { motion: "swing", pivot: [4.12, 50.68], sway: 5.5, period: 2.5, damping: 0.16, flutter: 0.7, billow: 6 },
+  "title-bell-left": { ...materials.bell, sway: 11, period: 1.5, damping: 0.09, flutter: 0.5, pivot: [51.28, 0] },
+  "title-bell-right": { ...materials.bell, sway: 11, period: 1.65, damping: 0.09, flutter: 0.5, pivot: [49.37, 0] },
+  "title-lotus-bottom": { motion: "swing", pivot: [48.98, 0], sway: 5, period: 2, damping: 0.14, flutter: 0.45, billow: 4 },
   ...Object.fromEntries(clusters.flatMap(({ art }) => art.map(({ file, wind }) => [file, wind]))),
   [teaSteam.name]: teaSteam.wind,
 };
@@ -184,11 +190,11 @@ const clusterClass = {
 
 /* Mouse parallax: ParallaxSection sets --px and --py, and depth sets the travel. */
 const artClass =
-  "absolute h-auto max-w-none [translate:calc(var(--px,0)*var(--depth)*var(--u)*14)_calc(var(--py,0)*var(--depth)*var(--u)*8)]";
+  "absolute h-auto max-w-none [translate:calc(var(--px,0)*var(--depth)*var(--u)*18)_calc(var(--py,0)*var(--depth)*var(--u)*10)]";
 
 /* The background drifts the opposite way, slightly enlarged to hide its edges. */
 const backgroundClass =
-  "scale-[1.04] object-cover [translate:calc(var(--px,0)*var(--center-u)*-5)_calc(var(--py,0)*var(--center-u)*-3)]";
+  "scale-[1.05] object-cover [translate:calc(var(--px,0)*var(--center-u)*-7)_calc(var(--py,0)*var(--center-u)*-4)]";
 
 // On wide screens the title stays centred at the same relative height as in the frame.
 const titleClass = [
@@ -198,11 +204,11 @@ const titleClass = [
 ].join(" ");
 
 const titleArtClass =
-  "relative w-full [translate:calc(var(--px,0)*var(--center-u)*6)_calc(var(--py,0)*var(--center-u)*4)] transition-[scale,filter] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.03] hover:brightness-105 active:scale-[0.97] active:duration-100 motion-reduce:transition-none";
+  "relative w-full [translate:calc(var(--px,0)*var(--center-u)*8)_calc(var(--py,0)*var(--center-u)*5)] transition-[scale,filter] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.03] hover:brightness-105 active:scale-[0.97] active:duration-100 motion-reduce:transition-none";
 
 /* Authentic scalloped double-gold plaque derived from Figma node 552:22 (24-red-gold-navigation-plaque). */
 const ctaWrapClass =
-  "group relative mt-[clamp(0.4rem,calc(var(--center-u)*6),0.9rem)] flex w-full justify-center [translate:calc(var(--px,0)*var(--center-u)*6)_calc(var(--py,0)*var(--center-u)*4)] drop-shadow-[0_6px_16px_rgba(24,2,6,0.48)] transition-[transform,filter] duration-250 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:scale-[1.05] hover:drop-shadow-[0_10px_24px_rgba(243,203,104,0.42)] active:translate-y-0.5 active:scale-[0.94] active:duration-100 motion-reduce:transition-none";
+  "group relative mt-[clamp(0.4rem,calc(var(--center-u)*6),0.9rem)] flex w-full justify-center [translate:calc(var(--px,0)*var(--center-u)*8)_calc(var(--py,0)*var(--center-u)*5)] drop-shadow-[0_6px_16px_rgba(24,2,6,0.48)] transition-[transform,filter] duration-250 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:scale-[1.05] hover:drop-shadow-[0_10px_24px_rgba(243,203,104,0.42)] active:translate-y-0.5 active:scale-[0.94] active:duration-100 motion-reduce:transition-none";
 
 const ctaButtonClass =
   "relative flex items-center justify-center w-[54%] max-w-[18.5rem] min-w-[10.5rem] aspect-[1045/275] [container-type:inline-size] select-none";
@@ -213,12 +219,50 @@ const ctaLabelClass =
 const units = (value: number) => `calc(var(--u) * ${value.toFixed(1)})`;
 
 const titleImage = {
-  src: "/images/hero/nitrutsav-title.svg",
-  width: 947,
-  height: 468,
+  src: "/images/hero/logo-parts/title-main.svg",
+  width: 949,
+  height: 469,
   priority: true,
   sizes: "(min-aspect-ratio: 3/2) 44vw, 92vw",
 };
+
+const logoWindParts = [
+  {
+    name: "title-wing-left",
+    src: "/images/hero/logo-parts/wing-left.svg",
+    width: 80,
+    height: 144,
+    style: { left: "1.0537%", top: "39.6588%", width: "8.4299%" },
+  },
+  {
+    name: "title-wing-right",
+    src: "/images/hero/logo-parts/wing-right.svg",
+    width: 97,
+    height: 148,
+    style: { left: "88.725%", top: "39.8721%", width: "10.2213%" },
+  },
+  {
+    name: "title-bell-left",
+    src: "/images/hero/logo-parts/bell-left.svg",
+    width: 78,
+    height: 79,
+    style: { left: "28.0295%", top: "81.2367%", width: "8.2192%" },
+  },
+  {
+    name: "title-lotus-bottom",
+    src: "/images/hero/logo-parts/lotus-bottom.svg",
+    width: 98,
+    height: 57,
+    style: { left: "44.6786%", top: "76.3326%", width: "10.3267%" },
+  },
+  {
+    name: "title-bell-right",
+    src: "/images/hero/logo-parts/bell-right.svg",
+    width: 79,
+    height: 78,
+    style: { left: "63.7513%", top: "81.2367%", width: "8.3246%" },
+  },
+] as const;
 
 function ArtLayer({ art, originX }: { art: Art; originX: number }) {
   const { file, size: [width, height], x, y, w, rotate, depth } = art;
@@ -261,7 +305,7 @@ function ArtLayer({ art, originX }: { art: Art; originX: number }) {
 
 export function HeroSection() {
   return (
-    <ParallaxSection id="home" className={heroClass} data-intro="pending">
+    <ParallaxSection id="home" ignoreNavbar className={heroClass} data-intro="pending">
       <noscript>
         <style>{"#home [data-art], #home [data-hero-cta], #home .navbar, #home nav, #home h1 { opacity: 1 !important }"}</style>
       </noscript>
@@ -279,16 +323,33 @@ export function HeroSection() {
 
       <div className={titleClass}>
         <h1 className="w-full">
-          <div data-wind="title" className={titleArtClass}>
-            <Image
-              {...titleImage}
-              alt="Nitrutsav 2027 — NIT Rourkela"
-              className="h-auto w-full drop-shadow-[0_10px_22px_rgba(24,2,6,0.45)]"
-            />
+          <div className={titleArtClass}>
+            <div className="relative aspect-[949/469] w-full drop-shadow-[0_10px_22px_rgba(24,2,6,0.45)]">
+              <Image
+                {...titleImage}
+                alt="Nitrutsav 2027 — NIT Rourkela"
+                className="h-auto w-full"
+              />
+              {logoWindParts.map((part) => (
+                <Image
+                  key={part.name}
+                  src={part.src}
+                  alt=""
+                  width={part.width}
+                  height={part.height}
+                  priority
+                  aria-hidden="true"
+                  data-wind={part.name}
+                  sizes="(min-aspect-ratio: 3/2) 6vw, 12vw"
+                  className="pointer-events-none absolute h-auto max-w-none"
+                  style={part.style}
+                />
+              ))}
+            </div>
           </div>
         </h1>
 
-        <div data-hero-cta="" className={ctaWrapClass}>
+        <div data-hero-cta="" data-wind="cta" className={ctaWrapClass}>
           {REGISTER_URL ? (
             <Link
               href={REGISTER_URL}
@@ -341,7 +402,7 @@ export function HeroSection() {
         </div>
       </div>
 
-      <WindField bodies={windBodies} />
+      <WindField bodies={windBodies} ignoreNavbar />
     </ParallaxSection>
   );
 }

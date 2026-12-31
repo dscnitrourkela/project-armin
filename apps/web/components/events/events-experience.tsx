@@ -6,8 +6,8 @@ import { FeaturedStage } from "./components/featured-stage";
 import { days, defaultDay, isDayId } from "./events-data";
 import type { DayId, FestivalEvent } from "./events-data";
 import styles from "./components/events-experience.module.css";
-import { EnvelopeShell } from "../../components/EnvelopeShell";
-import { Navbar } from "../../components/Navbar";
+import { EnvelopeShell } from "../EnvelopeShell";
+import { Navbar } from "../Navbar";
 
 export function EventsExperience({ initialDay }: { initialDay: DayId }) {
   const [dayId, setDayId] = useState(initialDay);

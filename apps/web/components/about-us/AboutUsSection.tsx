@@ -4,7 +4,23 @@ import paniPuri from "../../public/assets/about/pani-puri.png";
 import splash from "../../public/assets/about/splash.png";
 import woman from "../../public/assets/about/woman.png";
 import { ArtworkImage } from "../ArtworkImage";
+import { materials, type WindBody } from "../wind";
+import { WindField } from "../wind-field";
 import { AboutUsTitle } from "./AboutUsTitle";
+
+const aboutWindBodies: Record<string, WindBody> = {
+  "about-nimbu": { ...materials.card, sway: 3.4, period: 2.3, pivot: [50, 4], billow: 4 },
+  "about-woman": { ...materials.figure, sway: 1.2, period: 4.4, pivot: [50, 98] },
+  "about-pani-puri": { ...materials.heavy, sway: 0.9, period: 2.6, pivot: [50, 88] },
+  "about-chai": { ...materials.arm, sway: 1.6, period: 3.0, pivot: [88, 86] },
+  "about-title": { ...materials.sign, sway: 0.9, period: 3.8, pivot: [50, 0], calmInUse: true },
+  "about-splash-a": { ...materials.card, sway: 2.4, period: 2.0, pivot: [50, 50], billow: 3 },
+  "about-splash-b": { ...materials.card, sway: 2.4, period: 2.2, pivot: [50, 50], billow: 3 },
+  "about-nimbu-m": { ...materials.card, sway: 3.0, period: 2.4, pivot: [50, 4], billow: 3 },
+  "about-pani-puri-m": { ...materials.heavy, sway: 0.8, period: 2.7, pivot: [50, 88] },
+  "about-woman-m": { ...materials.figure, sway: 1.0, period: 4.4, pivot: [50, 98] },
+  "about-chai-m": { ...materials.arm, sway: 1.4, period: 3.1, pivot: [85, 85] },
+};
 
 /**
  * NITRUTSAV 2027 "About Us" section.
@@ -18,7 +34,7 @@ export function AboutUsSection() {
     <section
       id="about-us"
       aria-labelledby="about-us-heading"
-      className="relative w-full overflow-hidden bg-[#F5E6C4] pt-14 text-[#1F1410] md:pt-0"
+      className="relative w-full overflow-hidden bg-[#F5E6C4] text-[#1F1410]"
     >
       <h2 id="about-us-heading" className="sr-only">
         About Us — NITRUTSAV 2027
@@ -41,6 +57,7 @@ export function AboutUsSection() {
           src={nimbuMirchi}
           sizes="21vw"
           alt="Nazar Na Lage nimbu mirchi charm"
+          data-wind="about-nimbu"
           className="pointer-events-auto absolute z-10 h-auto origin-top cursor-pointer object-contain drop-shadow-[0_2px_4px_rgba(60,30,10,0.2)] transition-[transform,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:scale-[1.05] hover:rotate-[4deg] hover:drop-shadow-[0_6px_12px_rgba(60,30,10,0.28)] active:scale-[0.96] active:rotate-[-2deg] active:duration-100 motion-reduce:transition-none motion-reduce:hover:transform-none"
           style={{
             left: "-1.5%",
@@ -51,6 +68,7 @@ export function AboutUsSection() {
 
         {/* Bottom-Left: Jamini Roy style woman illustration (facing right toward copy) */}
         <div
+          data-wind="about-woman"
           className="pointer-events-auto absolute z-10 origin-bottom cursor-pointer transition-[transform,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:scale-[1.03] hover:-translate-y-[0.5%] active:scale-[0.97] active:duration-100 drop-shadow-[0_4px_8px_rgba(60,30,10,0.18)] hover:drop-shadow-[0_8px_16px_rgba(60,30,10,0.26)] motion-reduce:transition-none motion-reduce:hover:transform-none"
           style={{
             left: "7.5%",
@@ -71,6 +89,7 @@ export function AboutUsSection() {
           src={paniPuri}
           sizes="25.5vw"
           alt="Plate of pani puri"
+          data-wind="about-pani-puri"
           className="pointer-events-auto absolute z-10 h-auto cursor-pointer object-contain drop-shadow-[0_4px_8px_rgba(60,30,10,0.22)] transition-[transform,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:scale-[1.06] hover:rotate-[4deg] hover:drop-shadow-[0_8px_16px_rgba(60,30,10,0.3)] active:scale-[0.95] active:rotate-[-2deg] active:duration-100 motion-reduce:transition-none motion-reduce:hover:transform-none"
           style={{
             right: "-5.5%",
@@ -84,6 +103,7 @@ export function AboutUsSection() {
           src={chaiHand}
           sizes="28vw"
           alt="Mehndi hand holding a glass of masala chai"
+          data-wind="about-chai"
           className="pointer-events-auto absolute z-20 h-auto origin-bottom-right cursor-pointer object-contain drop-shadow-[0_4px_10px_rgba(60,30,10,0.25)] transition-[transform,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:scale-[1.05] hover:-translate-y-[0.5%] hover:-rotate-[2deg] hover:drop-shadow-[0_8px_18px_rgba(60,30,10,0.34)] active:scale-[0.96] active:rotate-[1deg] active:duration-100 motion-reduce:transition-none motion-reduce:hover:transform-none"
           style={{
             right: "-2%",
@@ -104,7 +124,7 @@ export function AboutUsSection() {
           }}
         >
           {/* Title block */}
-          <div className="w-[82%]">
+          <div data-wind="about-title" className="w-[82%]">
             <AboutUsTitle />
           </div>
 
@@ -115,6 +135,7 @@ export function AboutUsSection() {
               sizes="3.3vw"
               alt=""
               aria-hidden="true"
+              data-wind="about-splash-a"
               className="pointer-events-none absolute -scale-x-100 object-contain"
               style={{
                 left: "-10%",
@@ -156,6 +177,7 @@ export function AboutUsSection() {
               sizes="3.3vw"
               alt=""
               aria-hidden="true"
+              data-wind="about-splash-b"
               className="pointer-events-none absolute rotate-90 object-contain"
               style={{
                 right: "-2%",
@@ -198,7 +220,7 @@ export function AboutUsSection() {
 
       {/* Mobile Responsive Layout */}
       <div
-        className="relative flex flex-col items-center gap-5 overflow-clip px-5 pt-6 pb-0 md:hidden"
+        className="relative flex flex-col items-center gap-5 overflow-clip px-5 pt-20 pb-10 md:hidden"
         style={{
           backgroundImage: "url('/assets/about/parchment-bg.jpg')",
           backgroundSize: "cover",
@@ -211,6 +233,7 @@ export function AboutUsSection() {
           src={nimbuMirchi}
           sizes="min(22vw, 96px)"
           alt="Nazar Na Lage nimbu mirchi charm"
+          data-wind="about-nimbu-m"
           className="pointer-events-none absolute -left-2 top-1 z-0 h-auto w-[22%] max-w-[96px] object-contain opacity-90 drop-shadow-[0_2px_4px_rgba(60,30,10,0.2)]"
         />
 
@@ -219,6 +242,7 @@ export function AboutUsSection() {
           src={paniPuri}
           sizes="min(25vw, 110px)"
           alt="Plate of pani puri"
+          data-wind="about-pani-puri-m"
           className="pointer-events-none absolute -right-5 top-4 z-0 h-auto w-[25%] max-w-[110px] object-contain opacity-90 drop-shadow-[0_4px_8px_rgba(60,30,10,0.22)]"
         />
 
@@ -295,21 +319,25 @@ export function AboutUsSection() {
           </p>
         </div>
 
-        <div className="-mx-5 mt-1 flex w-[calc(100%+2.5rem)] items-end justify-between">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex items-end justify-between opacity-35">
           <ArtworkImage
             src={woman}
-            sizes="min(44vw, 200px)"
+            sizes="min(34vw, 140px)"
             alt="Traditional Indian folk-art woman illustration"
-            className="h-auto w-[44%] max-w-[200px] -scale-x-100 object-contain drop-shadow-[0_4px_8px_rgba(60,30,10,0.18)]"
+            data-wind="about-woman-m"
+            className="h-auto w-[34%] max-w-[140px] -scale-x-100 object-contain drop-shadow-[0_4px_8px_rgba(60,30,10,0.18)]"
           />
           <ArtworkImage
             src={chaiHand}
-            sizes="min(44vw, 200px)"
+            sizes="min(34vw, 140px)"
             alt="Mehndi hand holding a glass of masala chai"
-            className="h-auto w-[44%] max-w-[200px] object-contain drop-shadow-[0_4px_10px_rgba(60,30,10,0.25)]"
+            data-wind="about-chai-m"
+            className="h-auto w-[34%] max-w-[140px] object-contain drop-shadow-[0_4px_10px_rgba(60,30,10,0.25)]"
           />
         </div>
       </div>
+
+      <WindField bodies={aboutWindBodies} />
     </section>
   );
 }

@@ -16,8 +16,8 @@ export type SponsorTier = {
 
 export const SPONSOR_TIERS: SponsorTier[] = [
   {
-    id: "platinum",
-    title: "Platinum Sponsor",
+    id: "title",
+    title: "Title Sponsor",
     columns: 1,
     scrollVh: 165,
     items: [{ name: "Gaylords Group", size: "lg" }],

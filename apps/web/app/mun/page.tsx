@@ -3,6 +3,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { EnvelopeShell } from "../../components/EnvelopeShell";
 import { Navbar } from "../../components/Navbar";
+import { materials, type WindBody } from "../../components/wind";
+import { WindField } from "../../components/wind-field";
+
+const munWindBodies: Record<string, WindBody> = {
+  "mun-mandala": { motion: "spin", pivot: [50, 50], sway: 11, period: 4, damping: 1, flutter: 0 },
+  "mun-corner-left": { ...materials.card, sway: 1.8, period: 3.1, pivot: [8, 8], billow: 3 },
+  "mun-corner-right": { ...materials.card, sway: 1.8, period: 3.3, pivot: [92, 8], billow: 3 },
+  "mun-artwork": { ...materials.sign, sway: 1.3, period: 3.4, pivot: [50, 2], calmInUse: true },
+  "mun-badge": { ...materials.card, sway: 1.5, period: 2.6, pivot: [50, 0], billow: 2, calmInUse: true },
+  "mun-callout": { ...materials.heavy, sway: 0.7, period: 3.2, pivot: [50, 98], calmInUse: true },
+};
 
 export const metadata: Metadata = {
   title: "MUN | NITRUTSAV 2027",
@@ -23,6 +34,7 @@ export default function MunPage() {
       <Navbar />
       <EnvelopeShell>
         <main
+          data-wind-scope=""
           className="relative flex min-h-svh flex-1 flex-col overflow-x-clip bg-[#F5E6C4] px-5 pt-28 pb-20 text-[#231815] sm:px-8 sm:pt-32 lg:px-16"
           style={{
             backgroundImage:
@@ -43,6 +55,7 @@ export default function MunPage() {
               height={940}
               sizes="(max-width: 900px) 92vw, 52rem"
               draggable={false}
+              data-wind="mun-mandala"
               className="absolute -top-16 left-1/2 h-auto w-[min(92vw,52rem)] -translate-x-1/2 object-contain opacity-30"
             />
             <Image
@@ -52,6 +65,7 @@ export default function MunPage() {
               height={984}
               sizes="(max-width: 600px) 6rem, (max-width: 1400px) 16vw, 14rem"
               draggable={false}
+              data-wind="mun-corner-left"
               className="absolute top-0 left-0 h-auto w-[clamp(6rem,16vw,14rem)] object-contain opacity-85"
             />
             <Image
@@ -61,6 +75,7 @@ export default function MunPage() {
               height={918}
               sizes="(max-width: 600px) 6rem, (max-width: 1400px) 16vw, 14rem"
               draggable={false}
+              data-wind="mun-corner-right"
               className="absolute top-0 right-0 h-auto w-[clamp(6rem,16vw,14rem)] object-contain opacity-85"
             />
           </div>
@@ -70,7 +85,7 @@ export default function MunPage() {
             className="relative z-10 mx-auto my-auto grid w-full max-w-6xl items-center gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-16"
           >
             {/* Artwork frame */}
-            <div className="mx-auto w-full max-w-md md:max-w-none">
+            <div data-wind="mun-artwork" className="mx-auto w-full max-w-md md:max-w-none">
               <div className="group relative overflow-hidden rounded-[1.5rem] border-[3px] border-[#E8B23A] bg-gradient-to-br from-[#6B1522] via-[#4A0D10] to-[#2B080B] p-4 shadow-[0_12px_0_rgba(74,13,16,0.22),0_20px_45px_rgba(35,24,21,0.28)] transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 hover:-rotate-1 hover:shadow-[0_16px_0_rgba(74,13,16,0.24),0_28px_56px_rgba(107,21,34,0.34)] active:translate-y-0 active:scale-[0.98] active:rotate-0 active:duration-100 motion-reduce:transition-none sm:p-6">
                 <div className="overflow-hidden rounded-[1rem] border border-[#E8B23A]/55 bg-[#ffbd35]">
                   <Image
@@ -88,7 +103,7 @@ export default function MunPage() {
 
             {/* Copy & details */}
             <div className="flex flex-col items-start">
-              <span className="inline-flex items-center rounded-full border border-[#E8B23A] bg-[#6B1522] px-4 py-1.5 font-label text-xs font-semibold tracking-[0.14em] text-[#F5D374] uppercase shadow-sm">
+              <span data-wind="mun-badge" className="inline-flex items-center rounded-full border border-[#E8B23A] bg-[#6B1522] px-4 py-1.5 font-label text-xs font-semibold tracking-[0.14em] text-[#F5D374] uppercase shadow-sm">
                 Separate Registration Required
               </span>
 
@@ -114,7 +129,7 @@ export default function MunPage() {
               </p>
 
               {/* Separate registration callout */}
-              <div className="mt-6 w-full max-w-xl rounded-2xl border-2 border-[#C88D2B] bg-[#FFF6E2]/90 px-5 py-4 shadow-[0_4px_14px_rgba(74,13,16,0.1)] transition-[transform,box-shadow,border-color] duration-250 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 hover:border-[#850B18] hover:shadow-[0_8px_20px_rgba(107,21,34,0.15)]">
+              <div data-wind="mun-callout" className="mt-6 w-full max-w-xl rounded-2xl border-2 border-[#C88D2B] bg-[#FFF6E2]/90 px-5 py-4 shadow-[0_4px_14px_rgba(74,13,16,0.1)] transition-[transform,box-shadow,border-color] duration-250 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 hover:border-[#850B18] hover:shadow-[0_8px_20px_rgba(107,21,34,0.15)]">
                 <p className="font-label text-xs font-semibold tracking-[0.14em] text-[#6B1522] uppercase">
                   Important Note
                 </p>
@@ -161,6 +176,8 @@ export default function MunPage() {
               </div>
             </div>
           </section>
+
+          <WindField bodies={munWindBodies} />
         </main>
       </EnvelopeShell>
     </>

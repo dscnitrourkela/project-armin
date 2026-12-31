@@ -4,8 +4,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { EnvelopeShell } from "../../components/EnvelopeShell";
-import { Navbar } from "../../components/Navbar";
+import { EnvelopeShell } from "../EnvelopeShell";
+import { Navbar } from "../Navbar";
+import { materials, type WindBody } from "../wind";
+import { WindField } from "../wind-field";
+
+const faqWindBodies: Record<string, WindBody> = {
+  "faqs-mandala": { motion: "spin", pivot: [50, 50], sway: 10, period: 4, damping: 1, flutter: 0 },
+  "faqs-corner-left": { ...materials.card, sway: 1.8, period: 3.1, pivot: [8, 8], billow: 3 },
+  "faqs-corner-right": { ...materials.card, sway: 1.8, period: 3.3, pivot: [92, 8], billow: 3 },
+  "faqs-ribbon": { ...materials.sign, sway: 1.3, period: 3.0, pivot: [50, 0], calmInUse: true },
+  "faqs-badge": { ...materials.card, sway: 2.0, period: 2.5, pivot: [50, 8], billow: 2, calmInUse: true },
+  "faqs-lotus-top": { ...materials.sign, sway: 1.1, period: 3.5, pivot: [50, 50] },
+  "faqs-lotus-bottom": { ...materials.sign, sway: 1.1, period: 3.6, pivot: [50, 50] },
+  "faqs-contact-card": { ...materials.sign, sway: 1.0, period: 3.4, pivot: [50, 0], calmInUse: true },
+  "faqs-cta-mandala": { motion: "spin", pivot: [50, 50], sway: 9, period: 4, damping: 1, flutter: 0 },
+};
 
 const categories = ["All", "General", "Registration", "Stay & Travel", "Contact"] as const;
 type Category = (typeof categories)[number];
@@ -242,6 +256,7 @@ export default function FaqsClient() {
       <EnvelopeShell>
         <div
           id="top"
+          data-wind-scope=""
           className="relative min-h-dvh overflow-x-clip bg-[#F5E6C4] font-body text-[#231815]"
       style={{
         backgroundImage:
@@ -262,6 +277,7 @@ export default function FaqsClient() {
           height={940}
           sizes="(max-width: 900px) 92vw, 52rem"
           draggable={false}
+          data-wind="faqs-mandala"
           className="absolute left-1/2 -top-16 w-[min(92vw,52rem)] -translate-x-1/2 object-contain opacity-35"
         />
         <Image
@@ -271,6 +287,7 @@ export default function FaqsClient() {
           height={984}
           sizes="(max-width: 600px) 7.5rem, (max-width: 1440px) 20vw, 18rem"
           draggable={false}
+          data-wind="faqs-corner-left"
           className="absolute left-0 top-0 w-[clamp(7.5rem,20vw,18rem)] object-contain opacity-90"
         />
         <Image
@@ -280,6 +297,7 @@ export default function FaqsClient() {
           height={918}
           sizes="(max-width: 600px) 6.5rem, (max-width: 1440px) 17vw, 15rem"
           draggable={false}
+          data-wind="faqs-corner-right"
           className="absolute right-0 top-0 w-[clamp(6.5rem,17vw,15rem)] object-contain opacity-90"
         />
       </div>
@@ -318,7 +336,7 @@ export default function FaqsClient() {
               </h1>
 
               {/* Ornate Crimson & Gold Ribbon Banner */}
-              <div className="relative mb-2 inline-flex -rotate-2 items-center justify-center border-2 border-[#E8B23A] bg-gradient-to-b from-[#A81424] via-[#850B18] to-[#5E0812] px-7 py-2.5 text-[#FFF5E0] shadow-[0_6px_16px_rgba(74,13,16,0.28)] outline-1 outline-offset-[-5px] outline-[#F2CC6B]/70 [clip-path:polygon(0_50%,0.9rem_0,calc(100%-0.9rem)_0,100%_50%,calc(100%-0.9rem)_100%,0.9rem_100%)]">
+              <div data-wind="faqs-ribbon" className="relative mb-2 inline-flex -rotate-2 items-center justify-center border-2 border-[#E8B23A] bg-gradient-to-b from-[#A81424] via-[#850B18] to-[#5E0812] px-7 py-2.5 text-[#FFF5E0] shadow-[0_6px_16px_rgba(74,13,16,0.28)] outline-1 outline-offset-[-5px] outline-[#F2CC6B]/70 [clip-path:polygon(0_50%,0.9rem_0,calc(100%-0.9rem)_0,100%_50%,calc(100%-0.9rem)_100%,0.9rem_100%)]">
                 <span
                   lang="hi"
                   className="font-display text-[clamp(1.65rem,4vw,2.5rem)] leading-tight tracking-wide"
@@ -346,6 +364,7 @@ export default function FaqsClient() {
             {/* Tilted Ornamental Badge */}
             <a
               href="#contact"
+              data-wind="faqs-badge"
               aria-label="पूछो! Go to contact information"
               className="absolute top-[3.4rem] right-6 hidden min-h-11 rotate-6 items-center rounded-2xl border-2 border-[#850B18] bg-gradient-to-b from-[#F9DE8A] via-[#E8B23A] to-[#C88D2B] px-[1.4rem] py-[0.55rem] font-display text-[1.9rem] leading-normal text-[#4A0D10] shadow-[0_5px_0_#6B1522,0_12px_22px_rgba(74,13,16,0.22)] outline-1 outline-offset-[-5px] outline-[#FFF5E0]/65 transition-transform duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-108 hover:rotate-2 active:scale-95 active:rotate-0 active:duration-75 sm:inline-flex lg:top-[5.2rem] lg:right-[7.5rem] lg:text-[2.25rem]"
             >
@@ -360,6 +379,7 @@ export default function FaqsClient() {
               sizes="(max-width: 480px) 62vw, 18rem"
               aria-hidden="true"
               draggable={false}
+              data-wind="faqs-lotus-top"
               className="mt-8 h-auto w-[min(18rem,62%)] object-contain opacity-90"
             />
           </div>
@@ -413,6 +433,7 @@ export default function FaqsClient() {
               <aside
                 id="contact"
                 tabIndex={-1}
+                data-wind="faqs-contact-card"
                 aria-labelledby="contact-title"
                 className="relative order-2 w-full max-w-[20.5rem] scroll-mt-28 -rotate-1 overflow-hidden rounded-[1.35rem] border-2 border-[#E8B23A] bg-gradient-to-b from-[#7E1220] via-[#5E0E17] to-[#3E090E] p-[1.85rem] text-[#FBF4E5] shadow-[0_7px_0_#2D0609,0_16px_30px_rgba(74,13,16,0.28)] outline-1 outline-offset-[-8px] outline-[#F2CC6B]/55 transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:rotate-0 hover:shadow-[0_11px_0_#2D0609,0_22px_38px_rgba(74,13,16,0.34)] md:order-0"
               >
@@ -491,6 +512,7 @@ export default function FaqsClient() {
               sizes="(max-width: 640px) 90vw, 34rem"
               aria-hidden="true"
               draggable={false}
+              data-wind="faqs-cta-mandala"
               className="pointer-events-none absolute top-1/2 left-1/2 w-[min(90%,34rem)] -translate-x-1/2 -translate-y-1/2 object-contain opacity-18"
             />
             <div className="relative z-10 flex flex-col items-center gap-[0.85rem]">
@@ -512,12 +534,14 @@ export default function FaqsClient() {
                 sizes="(max-width: 480px) 60vw, 14rem"
                 aria-hidden="true"
                 draggable={false}
+                data-wind="faqs-lotus-bottom"
                 className="mt-2 h-auto w-[min(14rem,60%)] object-contain opacity-90"
               />
             </div>
           </div>
         </section>
       </main>
+          <WindField bodies={faqWindBodies} />
         </div>
       </EnvelopeShell>
 

@@ -25,11 +25,17 @@ type Blown = {
  * writes `transform`: mouse parallax and the load sequence own `translate`,
  * `rotate` and `scale`, and the browser combines them all.
  */
-export function WindField({ bodies }: { bodies: Record<string, WindBody> }) {
+export function WindField({
+  bodies,
+  ignoreNavbar = false,
+}: {
+  bodies: Record<string, WindBody>;
+  ignoreNavbar?: boolean;
+}) {
   const markerRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const section = markerRef.current?.closest("section");
+    const section = markerRef.current?.closest<HTMLElement>("section, footer, [data-wind-scope]");
     if (!section) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -82,11 +88,12 @@ export function WindField({ bodies }: { bodies: Record<string, WindBody> }) {
       frame = 0;
     };
 
-    /** Runs only when it can be seen, is wanted, the navbar is hidden, and the load sequence is over. */
+    /** Runs only when it can be seen, is wanted, (optionally) the navbar is hidden, and any intro sequence is over. */
     const update = () => {
-      const navbarVisible = document.documentElement.dataset.navbarVisible === "true";
-      const run =
-        onScreen && !reduced.matches && !navbarVisible && section.dataset.intro === "done";
+      const navbarVisible =
+        !ignoreNavbar && document.documentElement.dataset.navbarVisible === "true";
+      const introReady = !section.dataset.intro || section.dataset.intro === "done";
+      const run = onScreen && !reduced.matches && !navbarVisible && introReady;
       if (run && !frame) {
         measure();
         last = performance.now();
@@ -134,7 +141,7 @@ export function WindField({ bodies }: { bodies: Record<string, WindBody> }) {
         element.style.willChange = "";
       }
     };
-  }, [bodies]);
+  }, [bodies, ignoreNavbar]);
 
   return <span ref={markerRef} hidden />;
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { EnvelopeShell } from "../../components/EnvelopeShell";
 import { Navbar } from "../../components/Navbar";
-import { SponsorsExperience } from "./sponsors-experience";
+import { SponsorsExperience } from "../../components/sponsors/sponsors-experience";
 
 export const metadata: Metadata = {
   title: "Sponsors | NITRUTSAV 2027",

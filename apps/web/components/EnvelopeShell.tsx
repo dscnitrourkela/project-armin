@@ -58,8 +58,6 @@ export function EnvelopeShell({ children }: { children: ReactNode }) {
       }
 
       const rect = cover.getBoundingClientRect();
-      // While the navbar is visible, hold --paper-shift still without moving the upper section.
-      if (document.documentElement.dataset.navbarVisible === "true") return;
       // Pixels the footer envelope has entered from the bottom of the viewport (1x speed).
       const entered = Math.max(0, vh - rect.top);
       // Upper section moves up at 0.5x speed (half of footer speed) and stops at half (-50svh).
@@ -79,10 +77,6 @@ export function EnvelopeShell({ children }: { children: ReactNode }) {
     const resizeObserver = new ResizeObserver(schedule);
     resizeObserver.observe(paper);
     resizeObserver.observe(cover);
-    const navObserver = new MutationObserver(schedule);
-    navObserver.observe(document.documentElement, {
-      attributeFilter: ["data-navbar-visible"],
-    });
 
     update();
     window.addEventListener("scroll", schedule, { passive: true });
@@ -92,7 +86,6 @@ export function EnvelopeShell({ children }: { children: ReactNode }) {
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
-      navObserver.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       reduced.removeEventListener("change", update);

@@ -121,7 +121,7 @@ export function toTransform(body: WindBody, { angle, velocity }: SwayState) {
   if (body.billow) {
     const swing = (velocity * body.period) / (2 * Math.PI * body.sway);
     const out = body.billow * Math.max(-1.5, Math.min(1.5, swing));
-    bend = `perspective(calc(var(--u, var(--center-u)) * 700)) rotateY(${out.toFixed(3)}deg) `;
+    bend = `perspective(calc(var(--u, var(--center-u, 1px)) * 700)) rotateY(${out.toFixed(3)}deg) `;
   }
   return `translate(${x}%, ${y}%) ${bend}${turn} translate(${-x}%, ${-y}%)`;
 }

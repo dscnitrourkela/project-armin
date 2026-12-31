@@ -8,7 +8,6 @@ const SMOOTHING = 90;
 const DRIFT = 0.22;
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const isNavbarVisible = () => document.documentElement.dataset.navbarVisible === "true";
 
 function applyPose(element: HTMLElement, pose: Pose) {
   const { style } = element;
@@ -105,11 +104,6 @@ export function useStageMotion({
       setActiveIndex(Math.round(position));
     };
     const tick = (now: number) => {
-      if (isNavbarVisible()) {
-        request = 0;
-        previous = 0;
-        return;
-      }
       const elapsed = previous ? Math.min(50, now - previous) : 16;
       previous = now;
       const goal = target();
@@ -142,7 +136,7 @@ export function useStageMotion({
       }
     };
     const wake = () => {
-      if (!request && !isNavbarVisible()) request = requestAnimationFrame(tick);
+      if (!request) request = requestAnimationFrame(tick);
     };
     const resize = () => {
       measure();
@@ -160,14 +154,9 @@ export function useStageMotion({
     const observer = new ResizeObserver(resize);
     observer.observe(gallery);
     observer.observe(region);
-    const navObserver = new MutationObserver(wake);
-    navObserver.observe(document.documentElement, {
-      attributeFilter: ["data-navbar-visible"],
-    });
     window.addEventListener("scroll", wake, { passive: true });
     return () => {
       observer.disconnect();
-      navObserver.disconnect();
       window.removeEventListener("scroll", wake);
       cancelAnimationFrame(request);
       wakeRef.current = () => {};

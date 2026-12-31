@@ -76,11 +76,10 @@ select {
   }
 }
 
-/* While the navbar is visible, keep page content still (zero animations or transitions). */
-html[data-navbar-visible="true"] body > :not(.navbar):not(.navbar__scrim),
-html[data-navbar-visible="true"] body > :not(.navbar):not(.navbar__scrim) *,
-html[data-navbar-visible="true"] body > :not(.navbar):not(.navbar__scrim) *::before,
-html[data-navbar-visible="true"] body > :not(.navbar):not(.navbar__scrim) *::after {
+/* While the navbar is visible, keep non-hero page content still (zero animations or transitions). */
+html[data-navbar-visible="true"] body > :not(.navbar):not(.navbar__scrim) :not(#home):not(#home *),
+html[data-navbar-visible="true"] body > :not(.navbar):not(.navbar__scrim) :not(#home):not(#home *)::before,
+html[data-navbar-visible="true"] body > :not(.navbar):not(.navbar__scrim) :not(#home):not(#home *)::after {
   animation-play-state: paused !important;
   transition: none !important;
 }

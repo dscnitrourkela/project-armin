@@ -5,8 +5,16 @@ import type { DayId, FestivalDay, FestivalEvent } from "../events-data";
 import { PosterCard } from "./poster-card";
 import { posterPose, spiralPath } from "./stage-motion";
 import { useStageMotion } from "./use-stage-motion";
+import { materials, type WindBody } from "../../wind";
+import { WindField } from "../../wind-field";
 import styles from "./featured-stage.module.css";
 import sharedStyles from "./events-shared.module.css";
+
+const eventsWindBodies: Record<string, WindBody> = {
+  "events-heading": { ...materials.sign, sway: 0.75, period: 3.8, pivot: [50, 0], calmInUse: true },
+  "events-daynav": { ...materials.card, sway: 1.0, period: 3.2, pivot: [50, 0], billow: 2, calmInUse: true },
+  "events-strip": { ...materials.sign, sway: 0.65, period: 4.0, pivot: [50, 0], calmInUse: true },
+};
 
 type CustomProperties = CSSProperties & Record<`--${string}`, string | number>;
 
@@ -77,13 +85,13 @@ export function FeaturedStage({
       <div ref={stageRef} className={styles.stage}>
         <div className={styles.stageInner}>
           <div className={styles.heading}>
-            <div>
+            <div data-wind="events-heading">
               <p className={`${sharedStyles.eyebrow} ${sharedStyles.darkEyebrow}`}>
                 <span lang="hi">कार्यक्रम</span> <span>/</span> NITRUTSAV ’27
               </p>
               <h1 className={styles.stageTitle}>{day.name}</h1>
             </div>
-            <nav className={styles.dayNav} aria-label="Festival days">
+            <nav data-wind="events-daynav" className={styles.dayNav} aria-label="Festival days">
               {days.map((item) => (
                 <button
                   type="button"
@@ -97,7 +105,7 @@ export function FeaturedStage({
             </nav>
           </div>
 
-          <div className={styles.scheduleStrip} role="list" aria-label={`${day.name} schedule`}>
+          <div data-wind="events-strip" className={styles.scheduleStrip} role="list" aria-label={`${day.name} schedule`}>
             {dayEvents.map((event, index) => (
               <button
                 key={event.name}
@@ -217,6 +225,8 @@ export function FeaturedStage({
           </div>
         </div>
       </div>
+
+      <WindField bodies={eventsWindBodies} />
     </section>
   );
 }

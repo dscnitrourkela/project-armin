@@ -8,17 +8,18 @@ import { usePathname } from "next/navigation";
 import "./Navbar.css";
 
 export const NAV_LINKS = [
-  { label: "Home", href: "/", center: 365, size: 28, scale: 0.78 },
-  { label: "About", href: "/about", center: 472, size: 27, scale: 0.82 },
-  { label: "Events", href: "/events", center: 585, size: 28, scale: 0.78 },
-  { label: "MUN", href: "/mun", center: 695, size: 27, scale: 0.86 },
-  { label: "FAQs", href: "/faqs", center: 798, size: 22, scale: 1.02 },
+  { label: "Home", href: "/", center: 336, size: 25, scale: 0.8 },
+  { label: "About", href: "/about", center: 432, size: 25, scale: 0.8 },
+  { label: "Events", href: "/events", center: 534, size: 25, scale: 0.8 },
+  { label: "MUN", href: "/mun", center: 632, size: 25, scale: 0.84 },
+  { label: "Merch", href: "/merch", center: 730, size: 25, scale: 0.8 },
+  { label: "FAQs", href: "/faqs", center: 828, size: 22, scale: 0.96 },
   {
     label: "Sponsors",
     href: "/sponsors",
-    center: 922,
+    center: 942,
     size: 22,
-    scale: 0.98,
+    scale: 0.92,
   },
 ] as const;
 

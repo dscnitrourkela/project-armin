@@ -3,8 +3,16 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { FolkLotusMotif, LotusCardBack } from "./card-artwork";
+import { materials, type WindBody } from "../wind";
+import { WindField } from "../wind-field";
 import { SPONSOR_TIERS, type SponsorItem, type SponsorTier } from "./sponsors-data";
 import styles from "./sponsors.module.css";
+
+const sponsorsWindBodies: Record<string, WindBody> = {
+  toran: { ...materials.sign, sway: 1.5, period: 3.2, pivot: [50, 4], flutter: 0.45, billow: 2.5 },
+  "tier-header": { ...materials.sign, sway: 0.75, period: 3.8, pivot: [50, 0], calmInUse: true },
+  "sponsor-card": { ...materials.sign, sway: 1.1, period: 3.4, pivot: [50, 0], calmInUse: true },
+};
 
 const clamp = (value: number, min = 0, max = 1) =>
   Math.min(max, Math.max(min, value));
@@ -36,6 +44,7 @@ function SponsorCard({
       ref={registerRef}
       data-tier={tierId}
       data-card-index={index}
+      data-wind="sponsor-card"
       className={styles.cardSlot}
       onPointerMove={(event) => {
         if (event.pointerType !== "mouse") return;
@@ -75,6 +84,21 @@ function SponsorCard({
         </div>
       </div>
     </div>
+  );
+}
+
+function ArchedTitleSponsor() {
+  return (
+    <Image
+      src="/assets/sponsors/title-sponsor.svg"
+      alt=""
+      width={951}
+      height={166}
+      priority
+      draggable={false}
+      sizes="(max-width: 768px) 82vw, 34rem"
+      className={styles.archedTitleSvg}
+    />
   );
 }
 
@@ -130,7 +154,6 @@ export function SponsorsExperience() {
         setAllRevealed();
         return;
       }
-      if (document.documentElement.dataset.navbarVisible === "true") return;
 
       const vh = window.innerHeight || 1;
       const pageRect = page.getBoundingClientRect();
@@ -214,10 +237,6 @@ export function SponsorsExperience() {
       rafId = requestAnimationFrame(update);
     };
 
-    const navObserver = new MutationObserver(schedule);
-    navObserver.observe(document.documentElement, {
-      attributeFilter: ["data-navbar-visible"],
-    });
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule, { passive: true });
@@ -226,7 +245,6 @@ export function SponsorsExperience() {
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
-      navObserver.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       reduced.removeEventListener("change", schedule);
@@ -235,7 +253,7 @@ export function SponsorsExperience() {
   }, []);
 
   return (
-    <main ref={pageRef} className={styles.page} aria-label="Sponsors">
+    <main ref={pageRef} data-wind-scope="" className={styles.page} aria-label="Sponsors">
       {/* Official Figma crimson mandala + floral flank background behind all sticky stages */}
       <div className={styles.ambientDecor} aria-hidden="true">
         <Image
@@ -248,20 +266,6 @@ export function SponsorsExperience() {
           className={styles.bgArtwork}
         />
         <div className={styles.bgVignette} />
-      </div>
-
-      {/* Ornate Indian lotus, citrus & jhumka toran garland (Figma node 276:33) */}
-      <div className={styles.toranWrap} aria-hidden="true">
-        <Image
-          src="/assets/sponsors/toran.webp"
-          alt=""
-          width={1800}
-          height={588}
-          priority
-          sizes="(max-width: 1120px) 88vw, 62rem"
-          draggable={false}
-          className={styles.toranImg}
-        />
       </div>
 
       {SPONSOR_TIERS.map((tier, tierIdx) => {
@@ -278,11 +282,12 @@ export function SponsorsExperience() {
             style={{ height: `${tier.scrollVh}svh` }}
           >
             <div className={styles.tierStage}>
-              <header className={styles.tierHeader}>
+              <header data-wind="tier-header" className={styles.tierHeader}>
                 <span className={styles.tierLine} aria-hidden="true" />
                 {tierIdx === 0 ? (
-                  <h1 id={`sponsor-tier-${tier.id}`} className={styles.tierTitle}>
-                    {tier.title}
+                  <h1 id={`sponsor-tier-${tier.id}`} className={`${styles.tierTitle} ${styles.archedTitleHeading}`}>
+                    <span className="sr-only">{tier.title}</span>
+                    <ArchedTitleSponsor />
                   </h1>
                 ) : (
                   <h2 id={`sponsor-tier-${tier.id}`} className={styles.tierTitle}>
@@ -310,32 +315,6 @@ export function SponsorsExperience() {
                   />
                 ))}
               </div>
-
-              {isLast ? (
-                <button
-                  type="button"
-                  className={`${styles.cue} ${styles.cueButton}`}
-                  onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                >
-                  <span
-                    ref={(el) => {
-                      cueRefs.current[tierIdx] = el;
-                    }}
-                  >
-                    ↓ Scroll To Reveal
-                  </span>
-                </button>
-              ) : (
-                <div className={styles.cue} aria-hidden="true">
-                  <span
-                    ref={(el) => {
-                      cueRefs.current[tierIdx] = el;
-                    }}
-                  >
-                    ↓ Scroll To Reveal
-                  </span>
-                </div>
-              )}
             </div>
           </section>
         );
@@ -345,6 +324,8 @@ export function SponsorsExperience() {
       <div ref={progressRef} className={styles.progressTrack} aria-hidden="true">
         <div className={styles.progressFill} />
       </div>
+
+      <WindField bodies={sponsorsWindBodies} />
     </main>
   );
 }

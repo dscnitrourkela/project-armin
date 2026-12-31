@@ -11,7 +11,15 @@ import cornerTeal from "../../public/assets/footer/corner-right.png";
 import hand from "../../public/assets/footer/mehndi-hand.png";
 import lotusDivider from "../../public/assets/footer/lotus-divider.png";
 import logoGold from "../../public/assets/footer/nu-branding-v2.svg";
+import { materials, type WindBody } from "../wind";
+import { WindField } from "../wind-field";
 import "./Footer.css";
+
+const footerWindBodies: Record<string, WindBody> = {
+  "footer-corner-left": { ...materials.card, sway: 1.7, period: 3.1, pivot: [6, 6], billow: 3 },
+  "footer-corner-right": { ...materials.card, sway: 1.7, period: 3.3, pivot: [94, 6], billow: 3 },
+  "footer-tagline": { ...materials.sign, sway: 0.65, period: 3.8, pivot: [50, 50], calmInUse: true },
+};
 
 // Built from the 2027 footer artwork at true intrinsic aspect ratios (never stretched).
 // Every layer scales proportionally via container units (cqw) and responds gently to scroll and pointer.
@@ -112,7 +120,6 @@ function useFooterProgress(ref: RefObject<HTMLElement | null>) {
 
     const updateProgress = () => {
       rafId = 0;
-      if (document.documentElement.dataset.navbarVisible === "true") return;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 1;
       const travel = Math.min(rect.height * 0.95, vh * 0.95) || 1;
@@ -129,17 +136,12 @@ function useFooterProgress(ref: RefObject<HTMLElement | null>) {
       rafId = requestAnimationFrame(updateProgress);
     };
 
-    const navObserver = new MutationObserver(scheduleUpdate);
-    navObserver.observe(document.documentElement, {
-      attributeFilter: ["data-navbar-visible"],
-    });
     updateProgress();
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate, { passive: true });
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
-      navObserver.disconnect();
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
     };
@@ -195,12 +197,14 @@ export function Footer() {
           src={cornerFloral}
           alt=""
           sizes="32vw"
+          data-wind="footer-corner-left"
         />
         <Image
           className="footer__layer footer__corner footer__corner--teal"
           src={cornerTeal}
           alt=""
           sizes="26vw"
+          data-wind="footer-corner-right"
         />
         <Image
           className="footer__layer footer__hand footer__hand--left"
@@ -230,7 +234,7 @@ export function Footer() {
         />
 
         <div className="footer__arch-content">
-          <p className="footer__tagline">
+          <p className="footer__tagline" data-wind="footer-tagline">
             A celebration of culture, creativity and campus spirit.
           </p>
           <SocialLinks className="footer__socials-bar" />
@@ -250,6 +254,8 @@ export function Footer() {
           sizes="100vw"
         />
       </div>
+
+      <WindField bodies={footerWindBodies} />
     </footer>
   );
 }

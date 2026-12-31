@@ -12,7 +12,10 @@ const EASING_MS = 140;
  * Layers inside decide in CSS how far they travel. Values are written straight
  * to the DOM, so moving the mouse never re-renders React.
  */
-export function ParallaxSection(props: ComponentPropsWithoutRef<"section">) {
+export function ParallaxSection({
+  ignoreNavbar = false,
+  ...props
+}: ComponentPropsWithoutRef<"section"> & { ignoreNavbar?: boolean }) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -52,7 +55,7 @@ export function ParallaxSection(props: ComponentPropsWithoutRef<"section">) {
 
     const onMove = (event: PointerEvent) => {
       if (!enabled.matches || event.pointerType === "touch") return;
-      if (document.documentElement.dataset.navbarVisible === "true") return;
+      if (!ignoreNavbar && document.documentElement.dataset.navbarVisible === "true") return;
       // The load sequence owns the layers until it has finished.
       if (section.dataset.intro && section.dataset.intro !== "done") return;
       const box = section.getBoundingClientRect();
@@ -62,7 +65,7 @@ export function ParallaxSection(props: ComponentPropsWithoutRef<"section">) {
       );
     };
     const onLeave = () => {
-      if (document.documentElement.dataset.navbarVisible === "true") return;
+      if (!ignoreNavbar && document.documentElement.dataset.navbarVisible === "true") return;
       moveTo(0, 0);
     };
     const onPreferenceChange = () => {
@@ -83,7 +86,7 @@ export function ParallaxSection(props: ComponentPropsWithoutRef<"section">) {
       section.removeEventListener("pointerleave", onLeave);
       enabled.removeEventListener("change", onPreferenceChange);
     };
-  }, []);
+  }, [ignoreNavbar]);
 
   return <section ref={ref} {...props} />;
 }

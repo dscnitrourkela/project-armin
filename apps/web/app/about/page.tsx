@@ -15,7 +15,7 @@ export default function AboutPage() {
     <>
       <Navbar />
       <EnvelopeShell>
-        <main className="flex flex-1 flex-col pt-16 sm:pt-20">
+        <main className="flex flex-1 flex-col">
           <AboutUsSection />
           <AboutContacts />
         </main>
