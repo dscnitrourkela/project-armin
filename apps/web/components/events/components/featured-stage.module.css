@@ -140,7 +140,7 @@
   margin: 8px 0;
   overflow: clip;
   container-type: size;
-  animation: stage-in 450ms ease-out;
+  opacity: 1;
 }
 
 @keyframes stage-in {
@@ -170,7 +170,7 @@
 
 /* Position, rotation and scale come from stage-motion.ts. */
 .gallery .galleryPoster {
-  --poster-width: min(max(18.5vw, 250px), 60cqw, 54cqh);
+  --poster-width: clamp(150px, min(18.5vw, 52cqh), 320px);
   position: absolute;
   top: 50%;
   left: 50%;
@@ -188,7 +188,7 @@
 /* Galleries taller than they are wide (tablets and phones held upright). */
 @container (max-aspect-ratio: 115/100) {
   .gallery .galleryPoster {
-    --poster-width: min(max(38cqw, 250px), 60cqw, 54cqh);
+    --poster-width: clamp(148px, min(46cqw, 50cqh), 280px);
   }
 
   .scrollRegion[data-look="stack"] .galleryPoster {
@@ -255,8 +255,8 @@
 
 /* Rows run the full width of the screen instead of stopping at the gutters. */
 .marquee {
-  --poster-width: min(max(12vw, 164px), 42cqh);
-  --marquee-gap: calc(var(--poster-width) * 0.12);
+  --poster-width: clamp(148px, min(14vw, 38cqh), 280px);
+  --marquee-gap: clamp(12px, calc(var(--poster-width) * 0.12), 34px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -265,7 +265,7 @@
 
 .marqueeViewport {
   overflow: clip;
-  padding: 12px 0;
+  padding: clamp(14px, 2.6cqh, 24px) 0;
 }
 
 .marqueeViewport + .marqueeViewport {
@@ -338,7 +338,13 @@
 /* Tall screens have height to spare, so posters take more of the width. */
 @media (orientation: portrait) {
   .marquee {
-    --poster-width: min(max(22vw, 164px), 42cqh);
+    --poster-width: clamp(138px, min(32vw, 36cqh), 230px);
+  }
+}
+
+@media (max-width: 480px) {
+  .marquee {
+    --poster-width: clamp(128px, min(40vw, 35cqh), 172px);
   }
 }
 
@@ -398,7 +404,7 @@
   }
 
   .marquee {
-    --poster-width: min(max(12vw, 164px), 90cqh);
+    --poster-width: clamp(120px, min(22vw, 72cqh), 210px);
   }
 
   .marqueeViewport + .marqueeViewport {

@@ -22,10 +22,10 @@ export type FestivalEvent = {
   name: string;
   label: string;
   category: EventCategory;
-  day: DayId;
-  time: string;
-  /** Minutes since midnight, used to sort each day chronologically. */
-  sortMinutes: number;
+  day?: DayId;
+  time?: string;
+  /** Optional minutes since midnight, used to sort each day chronologically. */
+  sortMinutes?: number;
   venue: string;
   description: string;
   color: string;
@@ -149,7 +149,7 @@ export const events: FestivalEvent[] = [
 export function eventsForDay(dayId: DayId): FestivalEvent[] {
   return events
     .filter((event) => event.day === dayId)
-    .sort((a, b) => a.sortMinutes - b.sortMinutes);
+    .sort((a, b) => (a.sortMinutes ?? 0) - (b.sortMinutes ?? 0));
 }
 
 export const defaultDay: DayId = "1";

@@ -11,15 +11,7 @@ import cornerTeal from "../../public/assets/footer/corner-right.png";
 import hand from "../../public/assets/footer/mehndi-hand.png";
 import lotusDivider from "../../public/assets/footer/lotus-divider.png";
 import logoGold from "../../public/assets/footer/nu-branding-v2.svg";
-import { materials, type WindBody } from "../wind";
-import { WindField } from "../wind-field";
 import "./Footer.css";
-
-const footerWindBodies: Record<string, WindBody> = {
-  "footer-corner-left": { ...materials.card, sway: 1.7, period: 3.1, pivot: [6, 6], billow: 3 },
-  "footer-corner-right": { ...materials.card, sway: 1.7, period: 3.3, pivot: [94, 6], billow: 3 },
-  "footer-tagline": { ...materials.sign, sway: 0.65, period: 3.8, pivot: [50, 50], calmInUse: true },
-};
 
 // Built from the 2027 footer artwork at true intrinsic aspect ratios (never stretched).
 // Every layer scales proportionally via container units (cqw) and responds gently to scroll and pointer.
@@ -69,40 +61,6 @@ const BOTTOM_LINKS = [
   ...LINKS.legal,
   { label: "Contact", href: LINKS.team },
 ];
-
-// Sets --mx/--my (-1 → 1) from the pointer for gentle interactive depth in Footer.css.
-function usePointerDrift(ref: RefObject<HTMLElement | null>) {
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const onPointer = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      if (document.documentElement.dataset.navbarVisible === "true") return;
-      const rect = el.getBoundingClientRect();
-      el.style.setProperty(
-        "--mx",
-        (((e.clientX - rect.left) / rect.width) * 2 - 1).toFixed(3)
-      );
-      el.style.setProperty(
-        "--my",
-        (((e.clientY - rect.top) / rect.height) * 2 - 1).toFixed(3)
-      );
-    };
-    const onLeave = () => {
-      el.style.setProperty("--mx", "0");
-      el.style.setProperty("--my", "0");
-    };
-
-    el.addEventListener("pointermove", onPointer);
-    el.addEventListener("pointerleave", onLeave);
-    return () => {
-      el.removeEventListener("pointermove", onPointer);
-      el.removeEventListener("pointerleave", onLeave);
-    };
-  }, [ref]);
-}
 
 // Tracks scroll progress (0..1) into --footer-progress so the hands slide in from the edges.
 function useFooterProgress(ref: RefObject<HTMLElement | null>) {
@@ -185,7 +143,6 @@ function BottomBar({ className }: { className: string }) {
 
 export function Footer() {
   const ref = useRef<HTMLElement>(null);
-  usePointerDrift(ref);
   useFooterProgress(ref);
 
   return (
@@ -196,15 +153,13 @@ export function Footer() {
           className="footer__layer footer__corner footer__corner--floral"
           src={cornerFloral}
           alt=""
-          sizes="32vw"
-          data-wind="footer-corner-left"
+          sizes="(max-width: 639px) 55vw, 34vw"
         />
         <Image
           className="footer__layer footer__corner footer__corner--teal"
           src={cornerTeal}
           alt=""
-          sizes="26vw"
-          data-wind="footer-corner-right"
+          sizes="(max-width: 639px) 39vw, 24vw"
         />
         <Image
           className="footer__layer footer__hand footer__hand--left"
@@ -234,7 +189,7 @@ export function Footer() {
         />
 
         <div className="footer__arch-content">
-          <p className="footer__tagline" data-wind="footer-tagline">
+          <p className="footer__tagline">
             A celebration of culture, creativity and campus spirit.
           </p>
           <SocialLinks className="footer__socials-bar" />
@@ -254,8 +209,6 @@ export function Footer() {
           sizes="100vw"
         />
       </div>
-
-      <WindField bodies={footerWindBodies} />
     </footer>
   );
 }

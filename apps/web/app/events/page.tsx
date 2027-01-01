@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Baloo_2, Instrument_Sans, Yatra_One } from "next/font/google";
-import { EventsExperience } from "../../components/events/events-experience";
-import { defaultDay, isDayId } from "../../components/events/events-data";
+import { AllEventsExperience } from "./all-events-experience";
 
 const baloo = Baloo_2({
   subsets: ["latin"],
@@ -24,17 +23,11 @@ export const metadata: Metadata = {
   description: "Explore the Nitrutsav ’27 event lineup.",
 };
 
-export default async function EventsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ day?: string | string[] }>;
-}) {
-  const { day } = await searchParams;
-  const initialDay = typeof day === "string" && isDayId(day) ? day : defaultDay;
-
+export default function EventsPage() {
+  // Original day-wise EventsExperience is preserved at ../../components/events/events-experience.tsx (and /events/schedule)
   return (
     <div className={`${baloo.variable} ${instrument.variable} ${yatra.variable}`}>
-      <EventsExperience initialDay={initialDay} />
+      <AllEventsExperience />
     </div>
   );
 }

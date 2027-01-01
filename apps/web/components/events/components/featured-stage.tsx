@@ -25,14 +25,23 @@ export function FeaturedStage({
   paused,
   onDayChange,
   onOpen,
+  events: liveEvents,
 }: {
   day: FestivalDay;
   paused: boolean;
   onDayChange: (day: DayId) => void;
   onOpen: (event: FestivalEvent) => void;
+  events?: FestivalEvent[];
 }) {
   const { look } = day;
-  const dayEvents = useMemo(() => eventsForDay(day.id), [day.id]);
+  const dayEvents = useMemo(() => {
+    const filtered = liveEvents
+      ? liveEvents
+          .filter((event) => event.day === day.id)
+          .sort((a, b) => (a.sortMinutes ?? 0) - (b.sortMinutes ?? 0))
+      : [];
+    return filtered.length > 0 ? filtered : eventsForDay(day.id);
+  }, [day.id, liveEvents]);
   const count = dayEvents.length;
 
   /** Repeat the day's events enough times so both sides of the stage stay filled. */

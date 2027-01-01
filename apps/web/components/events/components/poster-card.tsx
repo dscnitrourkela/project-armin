@@ -34,11 +34,10 @@ export const PosterCard = memo(function PosterCard({
       onClick={() => onOpen(event)}
       tabIndex={duplicate ? -1 : 0}
       aria-hidden={duplicate || undefined}
-      aria-label={`View ${event.name}`}
+      aria-label={`View ${event.name} — coming soon`}
     >
       <div className={styles.posterMeta}>
-        <span className={styles.posterLabel}>{event.label}</span>
-        <span className={styles.posterTime}>{event.time}</span>
+        <span className={styles.posterStatus}>Coming Soon</span>
       </div>
       {event.artwork && (
         <span
@@ -47,9 +46,9 @@ export const PosterCard = memo(function PosterCard({
           aria-hidden="true"
         />
       )}
-      <span className={styles.posterVenue}>{event.venue}</span>
       <span className={styles.posterTitle}>
-        {event.name}<span aria-hidden="true">↗</span>
+        <span className={styles.posterName}>{event.name}</span>
+        <span className={styles.posterArrow} aria-hidden="true">↗</span>
       </span>
     </button>
   );

@@ -1,11 +1,9 @@
 /* Footer artwork kept at true intrinsic aspect ratios (height: auto) so nothing
    stretches on any viewport width. Styled as an envelope sheet sliding over the
    upper section with spinning mandala, scroll-in breathing hands, floating logo,
-   breathing lotus, and gentle --mx/--my pointer depth. */
+   and breathing lotus. */
 
 .footer {
-  --mx: 0;
-  --my: 0;
   --sand: #f6dfc2;
   --gold-soft: #dac7ab;
   --gold-text: #f1dac4;
@@ -62,26 +60,25 @@
   will-change: rotate;
 }
 
-/* Corner ornaments frame the upper corners with subtle pointer depth. */
+/* Corner ornaments frame the upper corners. */
 .footer__corner {
   top: 0;
   z-index: 1;
-  transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .footer__corner--floral {
   left: 0;
-  width: 30%;
-  translate: calc(var(--mx) * 5px) calc(var(--my) * 3px);
+  /* corner-left.png is 1430x984 with transparent padding (visible art 1011x796);
+     33.5% matches the visible width / top arch span of the 24% right corner (corner-right.png 1107x918, visible 1106x916). */
+  width: 33.5%;
 }
 
 .footer__corner--teal {
   right: 0;
   width: 24%;
-  translate: calc(var(--mx) * -5px) calc(var(--my) * 3px);
 }
 
-/* Mehndi hands slide in on scroll, breathe in sync, and follow the pointer. */
+/* Mehndi hands slide in on scroll and breathe in sync. */
 .footer__hand {
   width: 32%;
   top: 19%;
@@ -96,14 +93,14 @@
 .footer__hand--left {
   left: -1.5%;
   transform-origin: 50% 50%;
-  translate: calc((1 - var(--t-hands)) * -110px + var(--mx) * 12px) calc(var(--my) * 8px);
+  translate: calc((1 - var(--t-hands)) * -110px) 0;
   animation: footer-hand-left 6.4s ease-in-out infinite;
 }
 
 .footer__hand--right {
   right: -1.5%;
   transform-origin: 100% 50%;
-  translate: calc((1 - var(--t-hands)) * 110px + var(--mx) * 12px) calc(var(--my) * 8px);
+  translate: calc((1 - var(--t-hands)) * 110px) 0;
   animation: footer-hand-right 6.4s ease-in-out -1.6s infinite;
 }
 
@@ -149,8 +146,6 @@ html:not([data-navbar-visible="true"]) .footer__logo:active {
   height: auto;
   z-index: 3;
   transform: translateX(-50%);
-  translate: calc(var(--mx) * 5px) calc(var(--my) * 2px);
-  transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ---- Centered text stack inside the maroon arch ---- */
@@ -352,11 +347,11 @@ html:not([data-navbar-visible="true"]) .footer__credit a:active {
   }
 
   .footer__corner--floral {
-    width: 46%;
+    width: 54.5%;
   }
 
   .footer__corner--teal {
-    width: 41%;
+    width: 39%;
   }
 
   .footer__hand--left {
